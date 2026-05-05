@@ -1,0 +1,126 @@
+@server = https://virtually-advertise-detective-live.trycloudflare.com
+@adminToken = secret123
+@targetId = b070a057-555a-4086-a354-f2b1e61f237d
+
+### Register user
+# @name register
+POST {{server}}/register
+Content-Type: application/json
+
+{
+  "name": "MikkelTwo"
+}
+
+###
+
+@token = {{register.response.body.token}}
+@playerId = {{register.response.body.player_id}}
+
+### Get my state
+GET {{server}}/state
+Authorization: Bearer {{token}}
+
+### Get leaderboard (no auth)
+GET {{server}}/leaderboard
+
+### Get street items
+GET {{server}}/street
+
+### Work
+POST {{server}}/action/work
+Authorization: Bearer {{token}}
+
+### Heist
+POST {{server}}/action/heist
+Authorization: Bearer {{token}}
+
+### Deposit
+POST {{server}}/action/deposit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 100
+}
+
+### Withdraw
+POST {{server}}/action/withdraw
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 50
+}
+
+### Buy item (pistol | smg | rifle | bullet | bandage)
+POST {{server}}/action/buy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "item": "bullet",
+  "quantity": 1
+}
+
+### Equip gun
+POST {{server}}/action/equip
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "gun": "pistol"
+}
+
+### Use a bandage (heals 30 HP, 4s cooldown)
+POST {{server}}/action/use
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "item": "bandage"
+}
+
+### Attack player
+POST {{server}}/action/attack
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "target_id": "{{targetId}}"
+}
+
+### Raid player business
+POST {{server}}/action/raid
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "target_id": "{{targetId}}"
+}
+
+### Scavenge street item
+POST {{server}}/action/scavenge
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "item_id": "REPLACE_WITH_ITEM_ID"
+}
+
+### Open business
+POST {{server}}/action/open_business
+Authorization: Bearer {{token}}
+
+### Admin: start round
+POST {{server}}/admin/start
+X-Admin-Token: {{adminToken}}
+Content-Type: application/json
+
+{}
+
+### Admin: reset
+POST {{server}}/admin/reset
+X-Admin-Token: {{adminToken}}
+Content-Type: application/json
+
+{}
