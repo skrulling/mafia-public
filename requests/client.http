@@ -1,6 +1,6 @@
-@server = https://virtually-advertise-detective-live.trycloudflare.com
-@adminToken = secret123
-@targetId = b070a057-555a-4086-a354-f2b1e61f237d
+@server = 
+@adminToken = 
+@targetId = 
 
 ### Register user
 # @name register
@@ -8,7 +8,7 @@ POST {{server}}/register
 Content-Type: application/json
 
 {
-  "name": "MikkelTwo"
+  "name": "Your cool name"
 }
 
 ###
